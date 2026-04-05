@@ -103,7 +103,7 @@ Run using Python from project root:
 
 ```bash
 python scripts/01_train_xgboost.py
-
+```
 ## Author
 
 Cristian Arias Ramirez MD.
