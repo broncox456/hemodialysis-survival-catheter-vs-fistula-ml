@@ -105,7 +105,6 @@ Run using Python from project root:
 
 ```bash
 python scripts/01_train_xgboost.py
-
 ---
 
 ## Model Robustness
@@ -127,7 +126,7 @@ Lowering the threshold to 0.2 improved recall (0.17) and allowed detection of hi
 ## Interpretation
 
 These findings highlight the importance of threshold selection and evaluation beyond ROC-AUC in imbalanced clinical datasets.
-
+---
 ## Author
 
 Cristian Arias Ramirez MD.
