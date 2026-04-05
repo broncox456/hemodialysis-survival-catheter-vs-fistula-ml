@@ -40,9 +40,10 @@ Includes:
 - SHAP interpretation (next step)
 
 ---
+
 ## Key Findings
 
-- Model achieved AUC = 0.758
+- Model achieved AUC = 0.758 on the held-out test set
 - Age and vascular access were the strongest predictors
 - Catheter use was associated with increased mortality risk
 - Inflammation (CRP) and nutritional status (albumin) were major contributors
@@ -52,15 +53,16 @@ Includes:
 
 Mortality in hemodialysis patients appears to be driven by a combined effect of vascular access, inflammation, and nutritional status rather than a single isolated variable.
 
+
+
 ## Clinical Interpretation
 
-The model identified age and vascular access type as the strongest predictors of mortality, with catheter use showing a consistent association with higher risk.
+The model identified age and vascular access type as the strongest predictors of 1-year mortality.
 
-Importantly, mortality was not driven by vascular access alone. Markers of inflammation (CRP) and nutritional status (albumin) contributed significantly, supporting the concept of a malnutrition-inflammation complex as a central mechanism in adverse outcomes.
+Catheter use emerged as one of the top predictors of mortality, consistent with its association with infection burden, inflammation, and worse overall prognosis in hemodialysis patients.
 
-Iron metabolism markers (ferritin and TSAT) also emerged as relevant features, likely reflecting the interaction between inflammation and anemia management in dialysis patients.
+Markers of inflammation (CRP) and nutritional status (albumin) also contributed strongly, supporting the role of a broader malnutrition-inflammation-risk profile rather than a single isolated driver.
 
-These findings suggest that vascular access acts as a clinically relevant but non-isolated factor within a broader systemic risk profile.
 ---
 
 ## Project Structure
@@ -103,6 +105,27 @@ Run using Python from project root:
 
 ```bash
 python scripts/01_train_xgboost.py
+---
+
+## Model Robustness
+
+Cross-validation analysis showed a mean ROC-AUC of approximately 0.63 (± 0.04), indicating moderate and variable performance across folds.
+
+This suggests that while the model captures clinically relevant signals, its predictive performance is not fully stable and may depend on data distribution.
+
+---
+
+## Threshold Sensitivity
+
+At the default threshold (0.5), the model failed to identify positive cases due to class imbalance.
+
+Lowering the threshold to 0.2 improved recall (0.17) and allowed detection of high-risk patients, although with reduced precision.
+
+---
+
+## Interpretation
+
+These findings highlight the importance of threshold selection and evaluation beyond ROC-AUC in imbalanced clinical datasets.
 
 ## Author
 
