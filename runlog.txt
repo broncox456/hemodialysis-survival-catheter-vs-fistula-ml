@@ -1,0 +1,11 @@
+Runlog - hemodialysis-survival-catheter-vs-fistula-ml
+
+[Day 1]
+- Project structure created.
+- Dataset loaded (synthetic but clinically grounded cohort).
+- Variables include vascular access, comorbidities, inflammation, anemia markers and 1-year mortality.
+- Next step: baseline XGBoost model.
+
+[Expected issues]
+- possible class imbalance
+- need to verify encoding of categorical variables

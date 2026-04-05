@@ -1,0 +1,33 @@
+column,type,description
+patient_id,string,Unique patient identifier
+age_years,integer,Age in years at baseline
+sex,categorical,Biologic sex
+bmi_kg_m2,float,Body mass index
+dialysis_vintage_months,integer,Time on hemodialysis before baseline
+access_type,categorical,Primary vascular access at baseline
+diabetes,binary,Diabetes mellitus
+hypertension,binary,Hypertension
+coronary_artery_disease,binary,Coronary artery disease
+heart_failure,binary,Heart failure
+peripheral_vascular_disease,binary,Peripheral vascular disease
+prior_stroke,binary,History of stroke
+albumin_g_dl,float,Serum albumin
+hemoglobin_g_dl,float,Hemoglobin
+ferritin_ng_ml,integer,Ferritin
+tsat_percent,float,Transferrin saturation
+crp_mg_l,float,C-reactive protein
+ktv_single_pool,float,Single-pool Kt/V
+ufr_ml_kg_h,float,Ultrafiltration rate
+interdialytic_weight_gain_kg,float,Interdialytic weight gain
+pre_hd_sbp_mmHg,integer,Pre-dialysis systolic blood pressure
+session_time_min,integer,Scheduled session duration
+phosphorus_mg_dl,float,Serum phosphorus
+calcium_mg_dl,float,Serum calcium
+potassium_mEq_l,float,Serum potassium
+esa_use,binary,ESA treatment at baseline
+iv_iron_use,binary,Intravenous iron use at baseline
+dialysis_shift,categorical,Dialysis shift
+crbsi_12m,binary,Catheter-related bloodstream infection in prior 12 months
+hospitalization_6m,binary,Any hospitalization in prior 6 months
+death_1y,binary,All-cause mortality within 1 year (1=yes)
+survival_days_1y,integer,Observed survival days within 1-year horizon
