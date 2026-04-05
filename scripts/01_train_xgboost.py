@@ -54,3 +54,13 @@ pd.DataFrame({
     "y_true": y_test,
     "y_pred_prob": y_pred
 }).to_csv("results/tables/predictions.csv", index=False)
+
+
+import pandas as pd
+
+pd.DataFrame({
+    "y_true": y_test,
+    "y_pred_prob": y_pred
+}).to_csv("results/tables/predictions.csv", index=False)
+
+print("Predictions saved.")
