@@ -108,5 +108,5 @@ Research and methodological work only. This repository is not a medical device, 
 ## Author
 
 **Cristian Arias Ramírez, MD, MSc**
-Nephrologist & Internal Medicine Specialist · MSc Bioinformatics and Precision Medicine
+Nephrologist & Internal Medicine Specialist · MSc in Bioinformatics, Universidad Alfonso X el Sabio (2026)
 [LinkedIn](https://www.linkedin.com/in/cristian-arias-healthcare-data/) · [Portfolio](https://github.com/broncox456)
