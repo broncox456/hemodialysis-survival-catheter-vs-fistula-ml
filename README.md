@@ -1,136 +1,112 @@
-# Hemodialysis Survival Prediction: Catheter vs Fistula ML
+# Hemodialysis Survival Prediction: Catheter vs Fistula (ML + SHAP)
+
+> **⚠️ Synthetic data — methodological demonstration.**
+> This project uses a **synthetic, clinically grounded dataset (n = 2,500)**. It is **not** a real patient registry, **not** externally validated, and **not** a clinical decision-support tool. It exists to demonstrate modelling, interpretability and clinical reasoning. Reported performance: held-out test ROC-AUC **0.758**; cross-validated ROC-AUC **≈ 0.63 (± 0.04)** — moderate and unstable. The cross-validated figure is the honest one.
 
 ![SHAP Summary](results/figures/shap_summary.png)
 
-## Clinical Problem
+---
 
-Vascular access is a major determinant of outcomes in hemodialysis. Catheter use is associated with higher infection rates, inflammation, and mortality compared with fistula-based access.
+## Clinical Question
 
-This project evaluates whether these clinical patterns can be captured using machine learning.
+Vascular access is a major determinant of outcomes in hemodialysis. Catheter use is associated with higher infection rates, inflammation and mortality compared with fistula-based access.
+
+Can these clinical patterns be recovered by an explainable machine-learning model, and does the model's feature attribution match what nephrologists already know?
 
 ---
 
-## Objective
+## Dataset
 
-To build an explainable model that predicts 1-year mortality in hemodialysis patients and evaluates the impact of vascular access type.
+**Synthetic, clinically grounded — n = 2,500 simulated patients.** Variable relationships were specified to reflect well-established patterns in hemodialysis populations, but no real patient data are used, and no real patient data are shared.
 
----
+Variables include:
 
-## Data
-
-Synthetic but clinically grounded dataset (n=2500 patients).
-
-Includes:
 - demographics
 - comorbidities
-- vascular access
+- vascular access type (catheter vs fistula)
 - inflammation markers (CRP)
-- anemia markers (Hb, ferritin, TSAT)
+- anemia and iron markers (Hb, ferritin, TSAT)
 - dialysis parameters (Kt/V, UFR)
-- hospitalization and infection history
-- 1-year mortality
+- hospitalisation and infection history
+- 1-year mortality (outcome)
 
 ---
 
 ## Methods
 
-- preprocessing and encoding
-- XGBoost model
-- AUC evaluation
-- SHAP interpretation (next step)
+- preprocessing and categorical encoding
+- XGBoost classifier
+- held-out test evaluation (ROC-AUC)
+- 5-fold cross-validation for stability
+- threshold sensitivity analysis under class imbalance
+- SHAP feature attribution
 
 ---
 
-## Key Findings
+## Key Results
 
-- Model achieved AUC = 0.758 on the held-out test set
-- Age and vascular access were the strongest predictors
-- Catheter use was associated with increased mortality risk
-- Inflammation (CRP) and nutritional status (albumin) were major contributors
-- Iron metabolism markers (ferritin, TSAT) added additional signal
+| Metric | Value |
+|---|---|
+| Held-out test ROC-AUC | 0.758 |
+| Cross-validated ROC-AUC | ≈ 0.63 (± 0.04) |
+| Recall at threshold 0.5 | 0 (no positives detected — class imbalance) |
+| Recall at threshold 0.2 | 0.17 (lower precision) |
 
-## Clinical Insight
+Strongest predictors by SHAP attribution: **age** and **vascular access type**, followed by **inflammation (CRP)** and **nutritional status (albumin)**, with an additional contribution from **iron metabolism markers (ferritin, TSAT)**.
 
-Mortality in hemodialysis patients appears to be driven by a combined effect of vascular access, inflammation, and nutritional status rather than a single isolated variable.
-
-
+---
 
 ## Clinical Interpretation
 
-The model identified age and vascular access type as the strongest predictors of 1-year mortality.
+Within this synthetic cohort, mortality is driven by a combined effect of vascular access, inflammation and nutritional status rather than any single isolated variable — the malnutrition–inflammation–access risk profile familiar from real hemodialysis populations.
 
-Catheter use emerged as one of the top predictors of mortality, consistent with its association with infection burden, inflammation, and worse overall prognosis in hemodialysis patients.
-
-Markers of inflammation (CRP) and nutritional status (albumin) also contributed strongly, supporting the role of a broader malnutrition-inflammation-risk profile rather than a single isolated driver.
+Catheter use emerged among the top predictors, consistent with its established association with infection burden, inflammation and worse prognosis.
 
 ---
 
-## Project Structure
+## Honest Assessment of Model Performance
 
-- `data/` → dataset
-- `scripts/` → model scripts
-- `results/` → outputs
-- `logs/` → notes
-- `runlog.txt` → execution history
+The gap between the held-out test ROC-AUC (0.758) and the cross-validated ROC-AUC (≈ 0.63) means the single test-set number is optimistic and the model is **not stable across data splits**.
 
-## Expected Output
-
-- mortality prediction model
-- AUC score
-- feature importance
-- clinical interpretation
+At the default 0.5 threshold the model identified no positive cases because of class imbalance; lowering the threshold to 0.2 recovered some recall (0.17) at the cost of precision. This is the point of the exercise: in imbalanced clinical datasets, ROC-AUC alone is not an adequate evaluation, and threshold selection is a clinical decision, not a default.
 
 ---
 
 ## Limitations
 
-
-This is not a real registry dataset. The value lies in the clinical logic, modeling approach, and explainability.
-
-
-## Limitations and Real-World Context
-
-
-This model is based on a synthetic but clinically grounded dataset, and therefore does not represent a real-world registry.
-
-However, the relationships encoded in the data reflect well-established clinical patterns in hemodialysis populations, including the impact of vascular access, inflammation, and comorbidity burden.
-
-The model is intended to demonstrate methodology, interpretability, and clinical reasoning rather than provide deployable predictions.
+- **Synthetic dataset** — relationships are specified, not observed; no real-world confounding, missingness or measurement error
+- No external validation and no real registry cohort
+- Unstable cross-validated performance
+- Class imbalance not fully addressed
+- **Not suitable for any patient-level decision**
 
 ---
 
 ## Reproducibility
 
-Run using Python from project root:
-
 ```bash
+pip install -r requirements.txt
 python scripts/01_train_xgboost.py
 ```
----
 
-## Model Robustness
+Project structure:
 
-Cross-validation analysis showed a mean ROC-AUC of approximately 0.63 (± 0.04), indicating moderate and variable performance across folds.
-
-This suggests that while the model captures clinically relevant signals, its predictive performance is not fully stable and may depend on data distribution.
-
----
-
-## Threshold Sensitivity
-
-At the default threshold (0.5), the model failed to identify positive cases due to class imbalance.
-
-Lowering the threshold to 0.2 improved recall (0.17) and allowed detection of high-risk patients, although with reduced precision.
+- `data/` → synthetic dataset
+- `scripts/` → model scripts
+- `results/` → figures and outputs
+- `logs/` → notes
+- `runlog.txt` → execution history
 
 ---
 
-## Interpretation
+## Disclaimer
 
-These findings highlight the importance of threshold selection and evaluation beyond ROC-AUC in imbalanced clinical datasets.
+Research and methodological work only. This repository is not a medical device, has no regulatory clearance, has not been clinically validated, and must not be used to inform the care of any patient.
+
 ---
+
 ## Author
 
-Cristian Arias Ramirez MD.
-Nephrologist / Internal Medicine 
-Healthcare Data Analyst 
-MSc Bioinformatics.
+**Cristian Arias Ramírez, MD, MSc**
+Nephrologist & Internal Medicine Specialist · MSc Bioinformatics and Precision Medicine
+[LinkedIn](https://www.linkedin.com/in/cristian-arias-healthcare-data/) · [Portfolio](https://github.com/broncox456)
